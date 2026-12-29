@@ -82,8 +82,6 @@ export const enterpriseServices: EnterpriseService[] = [
         ],
       },
       {
-        // TODO: propuesta de redacción pendiente de aprobación por TechHub Perú
-        // (el documento de contenido anuncia esta línea pero no la desarrolla).
         title: "Consultoría operativa",
         description:
           "Orientada a mejorar la forma en que se planifican, ejecutan y controlan las operaciones de campo.",
