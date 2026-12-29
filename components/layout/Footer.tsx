@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { programs, siteConfig } from "@/lib/site.config";
+import { enterpriseServices } from "@/lib/empresas.config";
 
 export function Footer() {
   return (
@@ -47,7 +48,7 @@ export function Footer() {
         <FooterCol title="TechHub">
           <FooterLink dataEl="footer.col.techhub.inicio" href="/">Inicio</FooterLink>
           <FooterLink dataEl="footer.col.techhub.nosotros" href="/#nosotros">Nosotros</FooterLink>
-          <FooterLink dataEl="footer.col.techhub.empresas" href="/empresas#registro-empresa">Empresas</FooterLink>
+          <FooterLink dataEl="footer.col.techhub.empresas" href="/empresas">Empresas</FooterLink>
           <FooterLink dataEl="footer.col.techhub.jobs" href="/jobs">TechHub Jobs</FooterLink>
         </FooterCol>
 
@@ -58,8 +59,12 @@ export function Footer() {
         </FooterCol>
 
         <FooterCol title="Empresas">
-          <FooterLink dataEl="footer.col.empresas.soluciones" href="/empresas">Soluciones para su empresa</FooterLink>
-          <FooterLink dataEl="footer.col.empresas.propuesta" href="/empresas#registro-empresa">Solicitar propuesta</FooterLink>
+          <FooterLink dataEl="footer.col.empresas.soluciones" href="/empresas">Soluciones empresariales</FooterLink>
+          {enterpriseServices.map((s) => (
+            <FooterLink key={s.slug} dataEl={`footer.col.empresas.${s.slug}`} href={`/empresas/${s.slug}`}>{s.name}</FooterLink>
+          ))}
+          <FooterLink dataEl="footer.col.empresas.capacitacion" href="/empresas#capacitacion">Capacitación</FooterLink>
+          <FooterLink dataEl="footer.col.empresas.propuesta" href="/empresas#registro-empresa">Solicitar información</FooterLink>
         </FooterCol>
 
         <FooterCol title="Contacto">

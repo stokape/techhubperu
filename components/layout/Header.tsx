@@ -49,7 +49,7 @@ export function Header() {
             )}
           </div>
           <div className="hidden gap-5 text-[.76rem] text-ink-faint sm:flex">
-            <Link data-el="header.topbar.empresas" href="/empresas#registro-empresa" className="hover:text-ink">Empresas</Link>
+            <Link data-el="header.topbar.empresas" href="/empresas" className="hover:text-ink">Empresas</Link>
             <Link data-el="header.topbar.jobs" href="/jobs" className="hover:text-ink">TechHub Jobs</Link>
             <a data-el="header.topbar.aula-virtual" href={siteConfig.lms.url} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
               {siteConfig.lms.label}
