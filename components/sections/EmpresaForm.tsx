@@ -2,18 +2,20 @@
 
 import { useState, type FormEvent } from "react";
 import { siteConfig } from "@/lib/site.config";
+import { enterpriseServices } from "@/lib/empresas.config";
 
 type Status = { kind: "ok" | "err"; text: string } | null;
 
 const interests = [
-  "Capacitación técnica", "Programas in company", "Evaluación de competencias",
-  "Bolsa laboral especializada", "Seguridad y salud en el trabajo",
-  "Consultoría y acompañamiento", "Aún no lo sé — quiero orientación",
+  ...enterpriseServices.map((s) => s.name),
+  "Capacitación técnica", "Programas in company", "Seguridad y salud en el trabajo",
+  "Bolsa laboral especializada", "Aún no lo sé — quiero orientación",
 ];
 
-export function EmpresaForm() {
+export function EmpresaForm({ defaultService = "" }: { defaultService?: string }) {
   const [values, setValues] = useState({
-    eCompany: "", eContact: "", eEmail: "", ePhone: "", eInterest: "", eTeamSize: "", eMsg: "",
+    eCompany: "", eContact: "", eRole: "", eLocation: "", eEmail: "", ePhone: "",
+    eInterest: defaultService, eTeamSize: "", eMsg: "",
   });
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, boolean>>({});
@@ -26,7 +28,7 @@ export function EmpresaForm() {
   }
 
   function validate() {
-    const fields: (keyof typeof values)[] = ["eCompany", "eContact", "eEmail", "ePhone", "eInterest"];
+    const fields: (keyof typeof values)[] = ["eCompany", "eContact", "eRole", "eLocation", "eEmail", "ePhone", "eInterest", "eMsg"];
     const next: Record<string, boolean> = {};
     let ok = true;
     for (const f of fields) {
@@ -60,7 +62,7 @@ export function EmpresaForm() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: siteConfig.web3formsAccessKey,
-          subject: "Nueva solicitud de capacitación empresarial — TechHub Perú",
+          subject: "Nueva solicitud empresarial — TechHub Perú",
           from_name: "Formulario Empresas — TechHub Perú",
           ...values,
         }),
@@ -101,6 +103,14 @@ export function EmpresaForm() {
         </Field>
       </div>
       <div className="grid grid-cols-1 gap-4 min-[561px]:grid-cols-2">
+        <Field label="Cargo" error={errors.eRole && "Ingresa tu cargo."}>
+          <input data-el="empresas.form.field.role" value={values.eRole} onChange={(e) => update("eRole", e.target.value)} className={inputClass(errors.eRole)} />
+        </Field>
+        <Field label="Ubicación de la operación" error={errors.eLocation && "Ingresa la ciudad o región."}>
+          <input data-el="empresas.form.field.location" value={values.eLocation} onChange={(e) => update("eLocation", e.target.value)} placeholder="Ciudad o región" className={inputClass(errors.eLocation)} />
+        </Field>
+      </div>
+      <div className="grid grid-cols-1 gap-4 min-[561px]:grid-cols-2">
         <Field label="Correo corporativo" error={errors.eEmail && "Ingresa un correo válido."}>
           <input data-el="empresas.form.field.email" value={values.eEmail} onChange={(e) => update("eEmail", e.target.value)} type="email" className={inputClass(errors.eEmail)} />
         </Field>
@@ -109,7 +119,7 @@ export function EmpresaForm() {
         </Field>
       </div>
       <div className="grid grid-cols-1 gap-4 min-[561px]:grid-cols-2">
-        <Field label="Tipo de capacitación" error={errors.eInterest && "Selecciona una opción."}>
+        <Field label="Servicio requerido" error={errors.eInterest && "Selecciona una opción."}>
           <select data-el="empresas.form.field.interest" value={values.eInterest} onChange={(e) => update("eInterest", e.target.value)} className={inputClass(errors.eInterest)}>
             <option value="">Selecciona una opción</option>
             {interests.map((i) => <option key={i}>{i}</option>)}
@@ -122,15 +132,15 @@ export function EmpresaForm() {
           </select>
         </Field>
       </div>
-      <Field label="Mensaje (opcional)">
-        <textarea data-el="empresas.form.field.message" value={values.eMsg} onChange={(e) => update("eMsg", e.target.value)} rows={3} className={inputClass(false)} />
+      <Field label="Necesidad principal" error={errors.eMsg && "Cuéntanos brevemente qué necesitas."}>
+        <textarea data-el="empresas.form.field.message" value={values.eMsg} onChange={(e) => update("eMsg", e.target.value)} rows={3} className={inputClass(errors.eMsg)} />
       </Field>
       <label className="flex items-start gap-2.5">
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
         <span className="text-[.82rem] text-ink-muted">Acepto la política de privacidad y el tratamiento de mis datos personales.</span>
       </label>
       <button data-el="empresas.form.submit" type="submit" disabled={sending} className="w-full rounded-lg bg-brand py-3.5 text-[.86rem] font-bold uppercase tracking-wide text-on-brand hover:bg-navy-2 disabled:opacity-60">
-        {sending ? "Enviando…" : "Solicitar propuesta"}
+        {sending ? "Enviando…" : "Solicitar información"}
       </button>
       {status && (
         <p className={`rounded-lg px-3.5 py-3 text-[.86rem] ${status.kind === "ok" ? "bg-good/14 text-good" : "bg-red-500/12 text-red-600"}`}>

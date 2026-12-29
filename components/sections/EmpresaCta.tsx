@@ -7,15 +7,15 @@ export function EmpresaCta() {
         <div className="max-w-[46ch]">
           <span className="tech-label !text-accent-2">Para empresas</span>
           <h2 className="mt-2 text-[clamp(1.5rem,1.2rem+1.4vw,2.1rem)] uppercase leading-[1.08] text-white">
-            Formamos equipos que impulsan negocios
+            Impulsamos el desempeño de tu empresa
           </h2>
           <p className="mt-3 text-[.94rem] text-white/78">
-            Programas a medida para operadores, contratistas y empresas que necesitan desarrollar o
-            estandarizar las competencias técnicas de sus equipos.
+            Consultoría, auditoría, supervisión, TechHub Performance y capacitación para operadores,
+            contratistas y empresas del sector telecomunicaciones.
           </p>
         </div>
-        <Button dataEl="home.empresa-cta.cta" href="/empresas#registro-empresa" variant="ghost-invert" className="flex-none">
-          Solicitar propuesta
+        <Button dataEl="home.empresa-cta.cta" href="/empresas" variant="ghost-invert" className="flex-none">
+          Ver soluciones
         </Button>
       </div>
     </section>

@@ -54,7 +54,7 @@ lleva tag porque no es un punto de automatización útil.
 | `footer.social.instagram` / `.tiktok` / `.email` / `.whatsapp` | Íconos de redes del bloque de marca (instagram/tiktok ocultos mientras estén en `null` en `site.config.ts`) |
 | `footer.col.techhub.inicio` / `.nosotros` / `.empresas` / `.jobs` | Columna "TechHub" |
 | `footer.col.programas.${slug}` | Columna "Programas" (uno por programa, ver tabla de programas abajo) |
-| `footer.col.empresas.soluciones` / `.propuesta` | Columna "Empresas" |
+| `footer.col.empresas.soluciones` / `.${slug}` / `.capacitacion` / `.propuesta` | Columna "Empresas" (`slug` = servicio de `lib/empresas.config.ts`) |
 | `footer.contact.email` / `.whatsapp` | Datos de contacto (columna "Contacto") |
 
 ## Flotante de WhatsApp (`components/layout/WhatsAppFloat.tsx`)
@@ -118,22 +118,44 @@ Slugs de programa actuales: `programa-tecnico-inicial`,
 | `home.contact.form.step3.back` | Botón "Atrás" (paso 3) |
 | `home.contact.form.submit` | Botón final "Enviar solicitud" |
 
-## Empresas (`app/empresas/page.tsx` + `EmpresaForm.tsx`)
+## Empresas (`app/empresas/page.tsx` + `EmpresaFormSection.tsx` + `EmpresaForm.tsx`)
 
 | data-el | Elemento |
 |---|---|
-| `empresas.hero.cta.propuesta` | Botón del hero "Solicitar propuesta" |
-| `empresas.benefits.section` | Sección "Lo que gana tu operación" (lista de beneficios) |
+| `empresas.hero.cta.propuesta` | Botón del hero "Solicitar información" |
+| `empresas.hero.cta.servicios` | Botón del hero "Ver servicios" |
+| `empresas.services.section` | Tarjetas de servicios (`#servicios`) |
+| `empresas.services.card.${slug}` | Cada tarjeta de servicio, link a su página |
+| `empresas.compare.section` | Tabla "¿Qué servicio necesita tu empresa?" |
+| `empresas.compare.row.${slug}` | Link de cada fila (incluye `capacitacion`) |
+| `empresas.reasons.section` | "¿Por qué elegir TechHub Perú?" |
+| `empresas.benefits.section` | Sección "Lo que gana tu operación" (`#capacitacion`) |
 | `empresas.benefits.item.${i}` | Cada beneficio (`i` = índice, 0-5) |
-| `empresas.solutions.section` | Sección "Soluciones para su empresa" |
-| `empresas.solutions.card.${i}` | Cada tarjeta de solución (`i` = índice, 0-5) |
-| `empresas.form.section` | Sección del formulario (`#registro-empresa`) |
+| `empresas.solutions.section` | Sección "Capacitación para tu empresa" |
+| `empresas.solutions.card.${i}` | Cada tarjeta de capacitación (`i` = índice, 0-4) |
+| `empresas.form.section` | Sección del formulario (`#registro-empresa`), también en cada página de servicio |
+| `empresas.form.cta.asesor` | Botón "Contactar a un asesor" (WhatsApp) |
 | `empresas.form` | El formulario |
-| `empresas.form.field.company` / `.contact` / `.email` / `.phone` | Campos de texto |
-| `empresas.form.field.interest` | Select "Tipo de capacitación" |
+| `empresas.form.field.company` / `.contact` / `.role` / `.location` / `.email` / `.phone` | Campos de texto |
+| `empresas.form.field.interest` | Select "Servicio requerido" |
 | `empresas.form.field.team-size` | Select "N.° aproximado de técnicos" |
-| `empresas.form.field.message` | Textarea mensaje |
-| `empresas.form.submit` | Botón "Solicitar propuesta" |
+| `empresas.form.field.message` | Textarea "Necesidad principal" |
+| `empresas.form.submit` | Botón "Solicitar información" |
+
+## Páginas de servicio (`app/empresas/[servicio]/page.tsx`)
+
+`${slug}`: `consultoria`, `auditoria`, `supervision`, `techhub-performance` (textos en `lib/empresas.config.ts`).
+
+| data-el | Elemento |
+|---|---|
+| `empresas.${slug}.hero.section` | Encabezado de la página |
+| `empresas.${slug}.hero.cta.informacion` | Botón "Solicitar información" |
+| `empresas.${slug}.breadcrumb.empresas` | Link de regreso a `/empresas` |
+| `empresas.${slug}.steps` | Etapas del programa (solo Performance) |
+| `empresas.${slug}.area.${i}` | Cada línea del servicio (`i` = índice, 0-based) |
+| `empresas.${slug}.modalities` | Modalidades (solo Supervisión) |
+| `empresas.${slug}.deliverables` / `.audience` / `.note` | Entregables, público objetivo y nota destacada |
+| `empresas.${slug}.others.${slug}` | Links a los otros servicios |
 
 ## TechHub Jobs (`app/jobs/page.tsx`)
 

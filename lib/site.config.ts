@@ -2,6 +2,7 @@
 // TechHub Perú — configuración central del sitio
 // Edita este archivo para actualizar textos, contactos y enlaces
 // en todo el sitio sin tocar los componentes.
+// Los servicios para empresas están en lib/empresas.config.ts.
 // ============================================================
 
 export const siteConfig = {
@@ -43,7 +44,7 @@ export const siteConfig = {
     { slug: "inicio", label: "Inicio", href: "/" },
     { slug: "nosotros", label: "Nosotros", href: "/#nosotros" },
     { slug: "programas", label: "Programas", href: "/#programas" },
-    { slug: "empresas", label: "Empresas", href: "/empresas#registro-empresa" },
+    { slug: "empresas", label: "Empresas", href: "/empresas" },
     { slug: "contacto", label: "Contacto", href: "/#registro" },
   ],
 
@@ -283,7 +284,6 @@ export const empresaSolutions = [
   { title: "Evaluación de competencias", description: "Diagnóstico objetivo del nivel técnico de su equipo." },
   { title: "Bolsa laboral especializada", description: "Acceso a talento técnico ya evaluado por TechHub." },
   { title: "Seguridad y salud en el trabajo", description: "Formación en procedimientos seguros de campo." },
-  { title: "Consultoría y acompañamiento", description: "Mejora de procesos y estándares de campo." },
 ] as const;
 
 export const empresaBenefits = [

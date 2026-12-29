@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site.config";
+import { enterpriseServices } from "@/lib/empresas.config";
 
 export function StructuredData() {
   const data = {
@@ -16,6 +17,15 @@ export function StructuredData() {
       "@type": "PostalAddress",
       addressCountry: "PE",
     },
+    makesOffer: enterpriseServices.map((s) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: s.heading,
+        description: s.metaDescription,
+        url: `${siteConfig.url}/empresas/${s.slug}`,
+      },
+    })),
   };
 
   return (
