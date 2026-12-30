@@ -12,8 +12,8 @@ export const siteConfig = {
 
   contact: {
     email: "contacto@techhub.pe",
-    whatsapp: "51940643633", // formato wa.me: código de país + número, sin '+' ni espacios
-    whatsappDisplay: "+51 940 643 633",
+    whatsapp: "51907906802", // formato wa.me: código de país + número, sin '+' ni espacios
+    whatsappDisplay: "+51 907 906 802",
     // Se agrega cuando esté confirmada — se omite del footer mientras sea null.
     address: null as string | null,
   },
